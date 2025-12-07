@@ -8,6 +8,7 @@ import { Provider } from 'react-redux'
 
 ReactDOM.render(
   <React.StrictMode>
+    {/* TODO: Provider перенести внутрь app */}
       <Provider store={store}>
         <App />
       </Provider>

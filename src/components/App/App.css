@@ -13,7 +13,7 @@
   padding-left: 30px;
   padding-right: 2em;
 }
-
+/* TODO: Почистить неиспользуемые селекторы или закомментировать с указанием причины */
 .App-logo {
   height: 40vmin;
   pointer-events: none;
@@ -36,7 +36,7 @@
 .App-link {
   color: #61dafb;
 }
-
+/* TODO: Группировать связанные свойства рядом или анимации вынести в отдельный файл */
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
@@ -55,7 +55,7 @@
   opacity: 0.5;
 }
 
-
+/* TODO: Добавить отступы для подвала  */
 .App-footer {
   display: flex;
   margin-top: auto;

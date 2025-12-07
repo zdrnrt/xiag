@@ -21,11 +21,16 @@ type MainAppState = {
     todoTitle: string
 };
 
+// TODO: Рефакторинг классовых компонентов в функциональные
+// TODO: Переименовать весь компонент
+// TODO: Вынести типы в shared секцию для использования между компонентами
+
 class Index extends React.Component<MainAppProps, MainAppState> {
     constructor(props: MainAppProps) {
         super(props);
         this.state = { todoTitle: '' }
     }
+    // TODO: Метод для вызова лишних обновлений
     handleTodoTitle = (todoTitle: string) => {
         this.setState({ todoTitle })
     }
@@ -36,6 +41,7 @@ class Index extends React.Component<MainAppProps, MainAppState> {
 
     render() {
         const { todoTitle } = this.state;
+        // TODO: Использовать state вместо свойства в window
         window.allTodosIsDone = true;
 
         this.props.todos.map(t => {
@@ -50,12 +56,15 @@ class Index extends React.Component<MainAppProps, MainAppState> {
             <div>
                 <Form.Check type="checkbox" label="all todos is done!" checked={window.allTodosIsDone}/>
                 <hr/>
+                {/* TODO: Не использовать state и не обновлять его при вводе */}
                 <InputNewTodo todoTitle={todoTitle} onChange={this.handleTodoTitle} onSubmit={this.handleSubmitTodo}/>
                 {this.props.todos.map((t, idx) => (
+                    // TODO: Добавить key для элемента списка
                     <div className={styles.todo} >
                         {t.title}
                         <UserSelect user={t.user} idx={idx}/>
                         <Form.Check
+                            // TODO: Избавиться от инлайновых стилей
                             style={{ marginTop: -8, marginLeft: 5 }}
                             type="checkbox" checked={t.isDone} onChange={(e) => {
                             const changedTodos = this.props.todos.map((t, index) => {
@@ -77,6 +86,7 @@ class Index extends React.Component<MainAppProps, MainAppState> {
     }
 }
 
+// TODO: Переработать все на хуки
 export default connect(
     (state) => ({}),
     (dispatch) => ({

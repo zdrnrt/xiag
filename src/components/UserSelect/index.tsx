@@ -9,13 +9,16 @@ type UserSelectProps = {
 
 function UserSelect(props: UserSelectProps) {
     const dispatch = useDispatch();
+    // TODO: Использовать общие типы из shared секции
     const todos = useSelector((state: {list: { todos: any[] }}) => state.list.todos);
     React.useEffect(
         () => {
             console.log('userSelect');
+            // TODO: Добавить обработку ошибки
             fetch('https://jsonplaceholder.typicode.com/users/').then(
                 (users) => users.json(),
             ).then(users => setOptions(users))
+            .catch(console.log)
         },
         [],
     )
@@ -36,6 +39,7 @@ function UserSelect(props: UserSelectProps) {
 
     return (
         <select name="user" className={styles.user} onChange={handleChange}>
+            {/* TODO: Добавить key для элемента списка */}
             {options.map((user: any) => <option value={user.id}>{user.name}</option>)}
         </select>
     );

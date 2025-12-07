@@ -1,17 +1,20 @@
 import React from 'react';
 import styles from './InputNewTodo.module.css'
 
+// TODO: Использовать общие типы из shared секции
 type InputNewTodoProps = {
     todoTitle: string,
     onChange: (todoTitle: string) => void,
     onSubmit: (todo: any) => void,
-
+    
 }
 type InputNewTodoState = {
     value: string
 }
 
+// TODO: Если используется ui библиотека использовать компоненты и неё
 export class InputNewTodo extends React.Component<InputNewTodoProps, InputNewTodoState> {
+    // TODO: Использовать extends React.PureComponent для оптимизации
     componentDidUpdate(prevProps: Readonly<InputNewTodoProps>, prevState: Readonly<InputNewTodoState>, snapshot?: any) {
         if (this.props.todoTitle !== prevProps.todoTitle) {
             this.setState({value: this.props.todoTitle})
@@ -28,6 +31,7 @@ export class InputNewTodo extends React.Component<InputNewTodoProps, InputNewTod
         }
 
         event.preventDefault();
+        // TODO: Не использовать state и передавать значение напрямую
 
         var val = this.state.value.trim();
 
